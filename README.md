@@ -2,7 +2,7 @@
 
 Szkolny projekt z Raspberry Pi Pico 2 W / WH i programem w MicroPythonie. Czujniki mierzą poziom wody oraz orientacyjny TDS. Urządzenie udostępnia lokalny panel i wysyła pomiary do Adafruit IO; publiczna strona jest hostowana przez GitHub Pages.
 
-**Strona:** https://gmrogalski.github.io/poidelko/
+**Strona:** https://gmrogalski.github.io/ptasiakropla/
 
 ```text
 Czujniki → Pico → Wi-Fi z internetem → Adafruit IO → strona GitHub Pages
