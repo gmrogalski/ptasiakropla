@@ -8,7 +8,7 @@ function badge(id, text, kind = '') {
 }
 function clearNumbers() {
   for (const id of ['level', 'tds', 'voltage']) el(id).textContent = '—';
-  el('bar').value = 0;
+  el('bar').hidden = true;
 }
 function empty(message, explanation) {
   latest = null; clearNumbers(); badge('connection', message, 'warn');
@@ -33,7 +33,8 @@ function render() {
   const stale = age > settings.stale_after_s;
   badge('connection', fetchError ? 'Nie można odświeżyć danych' : stale ? 'Brak nowych pomiarów' : 'Dane aktualne', fetchError ? 'error' : stale ? 'warn' : 'ok');
   el('level').textContent = d.level_mm === null ? '—' : d.level_mm;
-  el('bar').value = d.level_mm === null ? 0 : d.level_mm;
+  el('bar').hidden = d.level_mm === null;
+  if (d.level_mm !== null) el('bar').value = d.level_mm;
   el('tds').textContent = d.tds_ppm === null ? '—' : d.tds_ppm;
   el('voltage').textContent = d.tds_voltage === null ? '—' : d.tds_voltage.toFixed(3);
   if (stale || fetchError) {
@@ -42,7 +43,7 @@ function render() {
   } else {
     const threshold = Number.isFinite(d.low_level_mm) ? d.low_level_mm : 20;
     if (d.level_status === 'error') badge('level-status','Brak odpowiedzi czujnika','error');
-    else if (d.level_status === 'inconsistent') badge('level-status','Sprawdź ułożenie czujnika','warn');
+    else if (d.level_status === 'inconsistent') badge('level-status','Niespójny odczyt czujnika poziomu','warn');
     else if (d.level_mm !== null && d.level_mm < threshold) badge('level-status','Niski poziom wody','warn');
     else badge('level-status',d.level_mm === null ? 'Brak odczytu' : 'Poziom powyżej progu alarmu',d.level_mm === null ? 'error' : 'ok');
     if (d.tds_status === 'out_of_range') badge('tds-status','Poza zakresem czujnika','warn');
